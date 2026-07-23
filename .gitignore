@@ -1,0 +1,58 @@
+# Build outputs
+build/
+bin/
+obj/
+lib/*.a
+lib/*.so
+
+# Compiled binaries
+*.out
+*.exe
+*.app
+
+# Object files
+*.o
+*.obj
+
+# Dependency files
+*.d
+
+# Debug / profiling files
+*.gcda
+*.gcno
+*.gcov
+*.profraw
+*.profdata
+*.dSYM/
+
+# Compiler temporary files
+*.i
+*.s
+*.asm
+
+# CMake (if used )
+CMakeFiles/
+CMakeCache.txt
+cmake-build-*/
+cmake_install.cmake
+compile_commands.json
+
+# Editor / IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Test 
+tests/
+examples/
+
+# Temporary files
+*.tmp
+*.temp
+*.log
