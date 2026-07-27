@@ -12,7 +12,7 @@
 
 #ifndef DIR_HELPERS_H
 
-#define DIR_HELPERS_H
+#define DIR_HELPERS_H 1
 
 struct linux_dirent64 {
     // Kernel's directory entry structure for getdents64

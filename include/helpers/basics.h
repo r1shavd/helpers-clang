@@ -1,4 +1,3 @@
-
 /*
  * basics.h
  *
@@ -14,10 +13,18 @@
 
 #ifndef BASICS_HELPERS_H
 
-#define BASICS_HELPERS_H
+#define BASICS_HELPERS_H 1
 
 // String operation related helpers
+//
 int strcompare(const char* str1, const char* str2);
+int strncompare(
+        const char* str1,
+        const char* str2,
+        int n);
+
 char* str_memcopy(const char* str);
+char * str_cat(char* target, char* str);
+char* str_ncat(char* target, char* str, int n);
 
 #endif    /* BASICS_HELPERS_H */

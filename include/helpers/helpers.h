@@ -10,7 +10,8 @@
 */
 
 #ifndef HELPERS_H
-#define HELPERS_H
+
+#define HELPERS_H 1
 
 #define HELPERS_VERSION_MAJOR 1
 #define HELPERS_VERSION_MINOR 0

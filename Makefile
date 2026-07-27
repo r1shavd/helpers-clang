@@ -81,3 +81,11 @@ uninstall:
 
 	@echo ""
 	@echo "Helpers library removed."
+
+# ----------------------------------------------------------------------------
+
+test: all
+	mkdir -p tests/
+	gcc tests/main.c -Iinclude/ -Llib/ -lhelpers -o tests/test
+test-clean: clean
+	rm tests/ -rf

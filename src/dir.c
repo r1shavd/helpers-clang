@@ -15,6 +15,7 @@
 #include "helpers/dir.h"
 #include "helpers/basics.h"
 #include "helpers/print.h"
+#include "helpers/myerror.h"
 
 //#include <stdio.h>
 #include <stdlib.h>
@@ -22,7 +23,6 @@
 #include <sys/syscall.h>
 #include <sys/stat.h>
 #include <limits.h>
-#include <errno.h>
 
 // POSIX flags constants for fs operations
 #define O_RDONLY        00000000
@@ -386,12 +386,14 @@ struct DirEntry* dir_getitems(
             );
     
     if (fd < 0) {
+        errno = (int) (-fd);
         return NULL;
     }
 
     char* buf = malloc(BUF_SIZE);
     if (!buf) {
         _k_close((unsigned int) fd);
+        errno = ENOMEM;
         return NULL;
     }
 
@@ -405,6 +407,10 @@ struct DirEntry* dir_getitems(
 
     if (nread <= 0) {
         free(buf);
+        
+        if (nread < 0)
+            errno = (int) (-nread);
+
         return NULL;
     }
 
@@ -512,7 +518,7 @@ void dir_printtree(
     struct DirEntry* entries = dir_getitems(base_path, &list_count);
 
     if (!entries || list_count == 0) {
-        print_error("lol");
+        print_error("%s", str_error(errno));
         return;
     }
 

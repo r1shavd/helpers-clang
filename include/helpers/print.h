@@ -14,7 +14,7 @@
 
 #ifndef PRINT_HELPERS_H
 
-#define PRINT_HELPERS_H
+#define PRINT_HELPERS_H 1
 
 #include <stddef.h>
 

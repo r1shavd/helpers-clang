@@ -9,11 +9,11 @@
 
 #include "helpers/print.h"
 #include "helpers/basics.h"
+#include "helpers/myerror.h"
 
 #include <unistd.h>
 #include <stdarg.h>
 #include <stdlib.h>
-#include <errno.h>
 #include <pthread.h>
 #include <stddef.h>
 
