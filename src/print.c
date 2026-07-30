@@ -15,7 +15,6 @@
 #include <stdarg.h>
 #include <stdlib.h>
 #include <pthread.h>
-#include <stddef.h>
 
 // To lock mulltiple thread creation during a print call
 static pthread_mutex_t _print_lock_mutex = PTHREAD_MUTEX_INITIALIZER;
@@ -489,6 +488,53 @@ void print_progress(const char* format, ...)
 
 // In testing defs
 // - - - * - - -
+int print_col(const char* ansii_code, const char* format, ...)
+{
+    /*
+     * @brief   A wrapper over "_putstr" and "_formatted_print"
+     *          to display ANSII colored output over tty
+     *
+     * @params[const char*] ansii_code
+     *
+     * @params[const char*] format    The format string to display on
+     *                                 console output.
+     *
+     * @params[va_list ...] ...       Arguments corresponding to the
+     *                                supplied format specifiers.
+     *
+     * @return                        Number of characters written to
+     *                                console output.
+     *                                Or -1 (EOF) in error case.
+     *
+     * @note                          This function provides plain output
+     *                                in case no TTY interface is found
+     *                                i.e., logging to a file
+     * 
+    */
+
+    int is_tty = is_tty_color_supported() && (ansii_code != ((void*) 0));
+
+    if (is_tty)
+    {
+        _putstr("\033[");
+        _putstr(ansii_code);
+        _putstr("m");
+    }
+
+    va_list args;
+    va_start(args, format);
+    int tmp = _print_internalwrap(STATUS_NONE, format, args);
+    va_end(args);
+
+    if (is_tty)
+    {
+        _putstr("\033[0m");
+    }
+
+    return tmp;
+
+}
+
 int snprint(char *buffer, size_t size,
         const char *format, ...)
 {
@@ -623,3 +669,4 @@ int snprint(char *buffer, size_t size,
 
     return written;
 }
+// - - - * - - - 

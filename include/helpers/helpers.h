@@ -19,6 +19,7 @@
 
 #include <helpers/dir.h>
 #include <helpers/print.h>
+#include <helpers/scan.h>
 #include <helpers/basics.h>
 
 #endif    /* HELPERS_H */

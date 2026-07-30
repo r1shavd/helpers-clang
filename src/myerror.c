@@ -172,7 +172,7 @@ char* str_error(int errnum)
 
     static _Thread_local char _unknown_buf[64];
 
-    if (errnum > 0 &&
+    if (errnum >= 0 &&
             errnum < (int) (sizeof(_sys_errors) / sizeof(_sys_errors[0])) &&
             _sys_errors[errnum] != NULL)
         return (char*) _sys_errors[errnum];

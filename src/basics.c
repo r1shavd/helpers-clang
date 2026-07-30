@@ -15,6 +15,26 @@
 
 #include <stdlib.h>
 
+size_t str_len(const char* str)
+{
+    /*
+     * @brief   Implementation of "strlen()" from "string.h"
+     *
+     * @params[const char*] str
+     *
+     * @return  Length of string (int)
+    */
+
+    size_t len = 0;
+    
+    while (str[len] != '\0')
+    {
+        len++;
+    }
+    
+    return len;
+}
+
 int strcompare(const char* str1, const char* str2)
 {
     /*
@@ -60,7 +80,7 @@ int strncompare(const char* str1, const char* str2, int n)
     return 0;
 }
 
-char* str_memcopy(const char* str)
+char* str_duplicate(const char* str)
 {
     /*
      * @brief   Implementation for strdup() from "string.h"
@@ -91,6 +111,62 @@ char* str_memcopy(const char* str)
         dest[i] = str[i];
 
     return dest;
+}
+
+void* memcopy(
+        void* dest,
+        const void* src,
+        unsigned long n)
+{
+    /*
+     * @brief   Implementation of "memcopy()" from "string.h"
+     *
+     * @desc    Copies "n" bytes from a given src to destination
+     *          address
+     *
+     * @params dest
+     * @params src
+     * @params[size_t] n        Count of bytes to copy
+     *
+    */
+
+    char *d = (char *)dest;
+    const char *s = (const char *)src;
+    while (n--) *d++ = *s++;
+    return dest;
+}
+
+char* str_ncopy(
+        char* dest,
+        const char* src,
+        size_t n)
+{
+    /*
+     * @brief   Implementation of "str_ncpy()" from "string.h"
+     *
+     * @params[char*] dest
+     * @params[const char*] src
+     * @params[size_t] n
+     *
+     * @return  Resultant dest char pointer
+     * 
+    */
+
+    char *tmp = dest; 
+
+    while (n > 0 && *src != '\0')
+    {
+        *dest++ = *src++;
+        n--;
+    }
+
+    while (n > 0)
+    {
+        *dest++ = '\0';
+        n--;
+    }
+
+    return tmp;
 }
 
 char* str_cat(char* target, char* str)
@@ -150,4 +226,166 @@ char* str_ncat(char* target, char* str, int n)
 
     *temp = '\0';
     return target; 
+}
+
+static int is_delimiter(char c, const char* delimiter)
+{
+    /*
+     * @brief   Helper for "str_token()" to check if a
+     *          char matches any delimiter or not
+     *
+     * @params[char c]      Char which is being iterated
+     * @params[const char*] delimiter
+     *
+     * @return  1 in case match
+     *          0 else case
+    */
+
+    while (*delimiter != '\0')
+    {
+        if (c == *delimiter)
+            return 1;
+        delimiter++;
+    }
+
+    return 0;
+}
+
+char* str_token(char* str, const char* delimiter)
+{
+    /*
+     * @brief   Implementation of "strtok()" from "string.h"
+     *
+     * @params[char*] str
+     * @params[const char*] delimiter
+     *
+     * @return  the char* token
+    */
+
+    static char *next_token = NULL;
+
+    if (str != NULL)
+        next_token = str;
+
+    if (next_token == NULL || *next_token == '\0')
+        return NULL;
+    
+    while (*next_token != '\0' && is_delimiter(*next_token, delimiter))
+        next_token++;
+
+    if (*next_token == '\0')
+        return NULL;
+
+    char *token_start = next_token;
+
+    while (*next_token != '\0')
+    {
+        if (is_delimiter(*next_token, delimiter))
+        {
+            // Cut the string here by placing a null-terminator
+            *next_token = '\0';
+            
+            // Move tracker past the current null-terminator for the next call
+            next_token++;
+            return token_start;
+        }
+        next_token++;
+    }
+
+    return token_start;
+}
+
+char* str_token_r(
+        char* str,
+        const char* delimiter,
+        char** saveptr)
+{
+    /*
+     * @brief   Implementation of "strtok_r()"
+     *          from "string.h"
+     *
+     * @params[char*] str
+     * @params[const char*] delimiter
+     * @params[char**] saveptr      -> safety check ptr
+     *
+     * @return  the tokens
+    */
+
+    if (saveptr == NULL)
+        return NULL;
+
+    char *next_token;
+
+    // If a new string is passed, start from the beginning of it
+    // Otherwise, resume from where the saveptr left off
+    if (str != NULL)
+        next_token = str;
+    else
+        next_token = *saveptr;
+
+    // CASE -> no token found
+    if (next_token == NULL || *next_token == '\0')
+    {
+        *saveptr = NULL;
+        return NULL;
+    }
+
+    // CASE -> skipped delims, got good token
+    while (*next_token != '\0' && is_delimiter(*next_token, delimiter))
+    {
+        next_token++;
+    }
+
+    // CASE -> skipped delims, got end '\0'
+    if (*next_token == '\0')
+    {
+        *saveptr = next_token;
+        return NULL;
+    }
+
+    char *token_start = next_token;
+
+    // Finding the next token
+    while (*next_token != '\0') {
+        if (is_delimiter(*next_token, delimiter))
+        {
+            // Cut the str here via null-terminator
+            *next_token = '\0';
+            
+            // Store the position
+            *saveptr = next_token + 1;
+            return token_start;
+        }
+        next_token++;
+    }
+
+    *saveptr = next_token;
+    return token_start;
+}
+
+char* str_chr(const char* str, int ch)
+{
+    /*
+     * @brief   Implementation of "strchr()" from "string.h"
+     *
+     * @params[const char*] str
+     * @params[int] ch
+     *
+     * @return  Pointer to item in string
+     *          "NULL" in error case
+    */
+
+    char c = (char) ch;
+
+    while (*str != '\0')
+    {
+        if (*str == c)
+            return (char *)str; 
+        str++;
+    }
+
+    if (c == '\0')
+        return (char*) str;
+
+    return NULL;
 }

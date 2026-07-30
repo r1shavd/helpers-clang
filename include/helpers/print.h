@@ -27,6 +27,9 @@ void print_warning(const char* format, ...);
 void print_progress(const char* format, ...);
 
 // Under testing
+int print_col(const char* ansii_code,
+        const char* format, ...);
+
 int snprint(char *buffer, size_t size,
         const char *format, ...);
 

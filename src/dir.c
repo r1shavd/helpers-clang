@@ -459,7 +459,7 @@ struct DirEntry* dir_getitems(
             }
 
             // saved item
-            elements[count].name = str_memcopy(d->d_name);
+            elements[count].name = str_duplicate(d->d_name);
             elements[count].type = d->d_type;
             elements[count].inode = d->d_ino;
             count++;
